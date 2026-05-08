@@ -1,0 +1,142 @@
+:root {
+  --bg: #131722;
+  --surface: #1f2937;
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --danger: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1d2939 0%, #111827 65%);
+  color: var(--text);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.game-shell {
+  width: min(460px, 100%);
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+}
+
+.status {
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  font-weight: 600;
+}
+
+.mode-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+  color: #afc7e5;
+}
+
+.mode-selector select {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  min-width: 120px;
+}
+
+.mode-selector.easy {
+  color: #d1fae5;
+}
+.mode-selector.easy select {
+  border-color: #22c55e;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.mode-selector.normal {
+  color: #fef3c7;
+}
+.mode-selector.normal select {
+  border-color: #f59e0b;
+  background: rgba(251, 191, 36, 0.13);
+}
+
+.mode-selector.hard {
+  color: #fee2e2;
+}
+.mode-selector.hard select {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.13);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(100px, 1fr));
+  gap: 12px;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cell:hover {
+  transform: translateY(-2px);
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.18);
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.reset-button {
+  margin-top: 24px;
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.reset-button:hover {
+  opacity: 0.95;
+}
